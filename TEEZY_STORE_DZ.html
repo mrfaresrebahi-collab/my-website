@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TEEZY STORE DZ — ملابس مطبوعة مخصصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@300;400;600;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --black: #080808;
+  --white: #f5f0e8;
+  --red: #e63329;
+  --red2: #ff4f3b;
+  --gold: #d4a843;
+  --gold2: #f0c870;
+  --gray: #1a1a1a;
+  --gray2: #2a2a2a;
+  --gray3: #3d3d3d;
+  --text-dim: #888;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ——— CUSTOM CURSOR ——— */
+#cursor{position:fixed;width:12px;height:12px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s,width .2s,height .2s;mix-blend-mode:difference;}
+#cursor-trail{position:fixed;width:36px;height:36px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .25s ease;opacity:.6;}
+body:hover #cursor{opacity:1;}
+.cursor-grow #cursor{width:50px;height:50px;background:var(--gold);opacity:.3;}
+
+/* ——— NOISE OVERLAY ——— */
+#noise{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ——— LOADING SCREEN ——— */
+#loader{
+  position:fixed;inset:0;z-index:8000;
+  background:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .8s ease, visibility .8s;
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,12vw,120px);
+  letter-spacing:.15em;
+  background:linear-gradient(135deg,var(--white) 0%,var(--gold) 50%,var(--red) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:logoReveal 1.5s ease forwards;
+}
+@keyframes logoReveal{
+  0%{transform:scaleX(0.2);opacity:0;letter-spacing:-.1em;}
+  60%{transform:scaleX(1.05);opacity:1;}
+  100%{transform:scaleX(1);letter-spacing:.15em;}
+}
+.loader-bar-wrap{width:280px;height:2px;background:var(--gray2);margin-top:32px;overflow:hidden;border-radius:2px;}
+.loader-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px;animation:loadBar 2.2s ease forwards;}
+@keyframes loadBar{0%{width:0%;}60%{width:70%;}100%{width:100%;}}
+.loader-text{margin-top:18px;font-size:12px;letter-spacing:.3em;color:var(--text-dim);text-transform:uppercase;animation:fadeIn 1s .5s both;}
+
+/* ——— NAVIGATION ——— */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;
+  background:linear-gradient(to bottom,rgba(8,8,8,.95),transparent);
+  transition:background .3s;
+}
+nav.scrolled{background:rgba(8,8,8,.97);border-bottom:1px solid var(--gray2);}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;letter-spacing:.12em;
+  background:linear-gradient(135deg,var(--white),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);
+  text-decoration:none;position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--red);transform:scaleX(0);transition:transform .3s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-actions{display:flex;gap:16px;align-items:center;}
+.nav-cart{
+  position:relative;background:none;border:1.5px solid var(--gray3);
+  color:var(--white);padding:8px 20px;border-radius:3px;
+  font-family:'Rajdhani',sans-serif;font-size:14px;letter-spacing:.1em;
+  cursor:none;transition:all .3s;text-transform:uppercase;
+}
+.nav-cart:hover{background:var(--red);border-color:var(--red);}
+.cart-count{
+  position:absolute;top:-8px;right:-8px;width:18px;height:18px;
+  background:var(--gold);color:var(--black);border-radius:50%;
+  font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+
+/* ——— HERO ——— */
+#hero{
+  position:relative;height:100vh;min-height:700px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(230,51,41,.15) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%,rgba(212,168,67,.08) 0%,transparent 60%),
+    var(--black);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--gray2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--gray2) 1px,transparent 1px);
+  background-size:80px 80px;
+  opacity:.18;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 0%,transparent 100%);
+}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;}
+.hero-badge{
+  display:inline-block;margin-bottom:28px;
+  padding:6px 20px;border:1px solid var(--red);border-radius:2px;
+  font-size:11px;letter-spacing:.4em;color:var(--red);text-transform:uppercase;
+  font-family:'Rajdhani',sans-serif;font-weight:600;
+  animation:fadeSlideDown .8s .5s both;
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(70px,14vw,200px);
+  line-height:.88;
+  letter-spacing:.05em;
+  animation:heroTitle 1s .2s both;
+}
+@keyframes heroTitle{
+  from{transform:translateY(60px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+.hero-title .line1{display:block;color:var(--white);}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--red) 0%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  margin-top:24px;font-size:clamp(14px,2vw,18px);
+  color:var(--text-dim);letter-spacing:.12em;
+  max-width:500px;margin-inline:auto;
+  animation:fadeSlideDown 1s .8s both;
+}
+.hero-actions{margin-top:48px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeSlideDown 1s 1s both;}
+.btn-primary{
+  padding:16px 48px;background:var(--red);color:var(--white);
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;border:none;border-radius:3px;
+  cursor:none;position:relative;overflow:hidden;transition:transform .2s;
+  text-decoration:none;display:inline-block;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,.2),transparent);
+  transform:translateX(-100%);transition:transform .5s;
+}
+.btn-primary:hover::before{transform:translateX(100%);}
+.btn-primary:hover{transform:scale(1.04);}
+.btn-outline{
+  padding:16px 48px;background:transparent;color:var(--white);
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;border:1.5px solid var(--gray3);
+  border-radius:3px;cursor:none;transition:all .3s;text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  animation:fadeIn 1s 1.5s both;
+}
+.hero-scroll span{font-size:10px;letter-spacing:.3em;color:var(--text-dim);text-transform:uppercase;}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gray3),transparent);position:relative;overflow:hidden;}
+.scroll-line::after{
+  content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+  background:linear-gradient(to bottom,transparent,var(--red),transparent);
+  animation:scrollAnim 2s infinite;
+}
+@keyframes scrollAnim{0%{top:-100%;}100%{top:200%;}}
+
+/* ——— MARQUEE ——— */
+.marquee-section{
+  padding:24px 0;background:var(--red);overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);
+}
+.marquee-track{
+  display:flex;gap:60px;width:max-content;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.marquee-track:hover{animation-play-state:paused;}
+.marquee-item{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+  letter-spacing:.2em;color:var(--white);opacity:.9;
+  display:flex;align-items:center;gap:20px;
+}
+.marquee-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ——— SECTIONS ——— */
+section{padding:100px 40px;}
+.section-header{text-align:center;margin-bottom:72px;}
+.section-label{
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.4em;color:var(--red);text-transform:uppercase;
+  margin-bottom:16px;display:block;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,7vw,80px);
+  letter-spacing:.05em;line-height:.9;
+}
+.section-sub{margin-top:16px;color:var(--text-dim);font-size:16px;max-width:500px;margin-inline:auto;}
+
+/* ——— CATEGORIES ——— */
+#categories{background:var(--black);}
+.categories-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;
+  max-width:1200px;margin:0 auto;
+}
+.cat-card{
+  position:relative;overflow:hidden;aspect-ratio:3/4;cursor:none;
+  background:var(--gray);
+}
+.cat-card:first-child{grid-row:span 2;aspect-ratio:auto;}
+.cat-bg{
+  position:absolute;inset:0;transition:transform .8s cubic-bezier(.25,.46,.45,.94);
+  display:flex;align-items:center;justify-content:center;font-size:120px;
+  filter:grayscale(0.3);
+}
+.cat-card:hover .cat-bg{transform:scale(1.08);}
+.cat-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 60%);
+  transition:background .4s;
+}
+.cat-card:hover .cat-overlay{background:linear-gradient(to top,rgba(230,51,41,.85) 0%,transparent 70%);}
+.cat-info{
+  position:absolute;bottom:0;left:0;right:0;padding:32px;
+  transform:translateY(20px);transition:transform .4s;
+}
+.cat-card:hover .cat-info{transform:translateY(0);}
+.cat-label{
+  font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:.4em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:8px;
+}
+.cat-name{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,42px);
+  letter-spacing:.08em;
+}
+.cat-count{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;}
+.cat-arrow{
+  position:absolute;top:24px;right:24px;width:42px;height:42px;
+  border:1.5px solid rgba(255,255,255,.3);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translate(8px,-8px);transition:all .4s;
+}
+.cat-card:hover .cat-arrow{opacity:1;transform:translate(0,0);}
+
+/* ——— PRODUCTS ——— */
+#products{background:var(--gray);}
+.filters{display:flex;gap:12px;justify-content:center;margin-bottom:56px;flex-wrap:wrap;}
+.filter-btn{
+  padding:8px 24px;background:none;border:1.5px solid var(--gray3);
+  color:var(--text-dim);font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:2px;cursor:none;transition:all .3s;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--red);border-color:var(--red);color:var(--white);
+}
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:24px;max-width:1300px;margin:0 auto;
+}
+.product-card{
+  background:var(--gray2);border:1px solid transparent;
+  border-radius:4px;overflow:hidden;cursor:none;
+  transition:border-color .3s,transform .4s;
+  position:relative;
+}
+.product-card:hover{border-color:var(--gray3);transform:translateY(-8px);}
+.product-img{
+  position:relative;aspect-ratio:1;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--gray);font-size:80px;
+}
+.product-img-inner{transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+.product-card:hover .product-img-inner{transform:scale(1.06);}
+.product-badge{
+  position:absolute;top:16px;right:16px;
+  padding:4px 12px;font-family:'Rajdhani',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:2px;
+}
+.badge-new{background:var(--gold);color:var(--black);}
+.badge-hot{background:var(--red);color:var(--white);}
+.badge-sale{background:var(--white);color:var(--black);}
+.product-quick{
+  position:absolute;bottom:-50px;left:0;right:0;
+  background:rgba(0,0,0,.85);padding:12px;text-align:center;
+  transition:bottom .3s;font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);border-top:1px solid var(--gray3);
+}
+.product-card:hover .product-quick{bottom:0;}
+.product-info{padding:20px;}
+.product-category{font-size:11px;color:var(--text-dim);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;}
+.product-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;}
+.product-name a{color:var(--white);text-decoration:none;}
+.product-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.product-price{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold);}
+.product-price .old{font-size:16px;color:var(--text-dim);text-decoration:line-through;margin-right:8px;}
+.product-colors{display:flex;gap:6px;}
+.color-dot{width:14px;height:14px;border-radius:50%;border:2px solid transparent;cursor:none;transition:border-color .2s;}
+.color-dot:hover{border-color:var(--white);}
+.color-dot.active{border-color:var(--white);}
+
+/* ——— HOW IT WORKS ——— */
+#how{background:var(--black);position:relative;overflow:hidden;}
+#how::before{
+  content:'';position:absolute;top:-200px;right:-300px;width:800px;height:800px;
+  border-radius:50%;background:radial-gradient(circle,rgba(212,168,67,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px;max-width:1100px;margin:0 auto;}
+.step{
+  padding:48px 36px;background:var(--gray);border:1px solid var(--gray2);
+  position:relative;overflow:hidden;transition:background .4s;
+}
+.step:hover{background:var(--gray2);}
+.step::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transform:scaleX(0);transition:transform .4s;
+}
+.step:hover::after{transform:scaleX(1);}
+.step-num{
+  font-family:'Bebas Neue',sans-serif;font-size:72px;
+  color:rgba(255,255,255,.06);position:absolute;top:16px;right:24px;
+  line-height:1;pointer-events:none;
+}
+.step-icon{font-size:40px;margin-bottom:24px;}
+.step-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px;letter-spacing:.05em;}
+.step-desc{color:var(--text-dim);font-size:14px;line-height:1.7;}
+
+/* ——— CUSTOM ORDER ——— */
+#custom{
+  background:linear-gradient(135deg,var(--red) 0%,#8b1a14 100%);
+  position:relative;overflow:hidden;text-align:center;
+}
+#custom::before{
+  content:'CUSTOM';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(120px,22vw,260px);
+  color:rgba(0,0,0,.15);letter-spacing:.1em;white-space:nowrap;pointer-events:none;
+  line-height:1;
+}
+.custom-content{position:relative;z-index:2;max-width:700px;margin:0 auto;}
+.custom-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,100px);
+  line-height:.9;margin-bottom:24px;
+}
+.custom-desc{font-size:17px;line-height:1.8;margin-bottom:40px;opacity:.9;}
+.custom-features{
+  display:flex;gap:32px;justify-content:center;
+  margin-bottom:48px;flex-wrap:wrap;
+}
+.custom-feat{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;letter-spacing:.05em;
+}
+.custom-feat-icon{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.btn-white{
+  padding:18px 56px;background:var(--white);color:var(--red);
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;border:none;border-radius:3px;
+  cursor:none;transition:all .3s;text-decoration:none;display:inline-block;
+}
+.btn-white:hover{background:var(--gold);color:var(--black);transform:scale(1.04);}
+
+/* ——— GALLERY ——— */
+#gallery{background:var(--black);}
+.gallery-masonry{
+  column-count:3;column-gap:12px;max-width:1200px;margin:0 auto;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;
+  border-radius:3px;cursor:none;
+}
+.gallery-img{
+  width:100%;display:block;background:var(--gray);
+  font-size:60px;display:flex;align-items:center;justify-content:center;
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.gallery-item:hover .gallery-img{transform:scale(1.04);}
+.gallery-overlay{
+  position:absolute;inset:0;background:rgba(230,51,41,0);
+  transition:background .4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.gallery-item:hover .gallery-overlay{background:rgba(230,51,41,.5);}
+.gallery-icon{font-size:28px;opacity:0;transition:opacity .3s;color:white;}
+.gallery-item:hover .gallery-icon{opacity:1;}
+
+/* ——— TESTIMONIALS ——— */
+#reviews{background:var(--gray);overflow:hidden;}
+.reviews-slider{display:flex;gap:24px;overflow:hidden;max-width:1200px;margin:0 auto;}
+.review-card{
+  min-width:380px;padding:40px;background:var(--gray2);
+  border:1px solid var(--gray3);border-radius:4px;flex-shrink:0;
+  transition:border-color .3s;
+}
+.review-card:hover{border-color:var(--red);}
+.review-stars{color:var(--gold);font-size:20px;margin-bottom:16px;letter-spacing:4px;}
+.review-text{color:rgba(255,255,255,.8);font-size:16px;line-height:1.8;margin-bottom:24px;font-style:italic;}
+.review-author{display:flex;align-items:center;gap:14px;}
+.review-avatar{
+  width:46px;height:46px;border-radius:50%;background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+}
+.review-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;}
+.review-city{font-size:12px;color:var(--text-dim);letter-spacing:.1em;}
+.slider-controls{display:flex;gap:12px;justify-content:center;margin-top:40px;}
+.slider-btn{
+  width:48px;height:48px;border:1.5px solid var(--gray3);background:none;
+  color:var(--white);border-radius:50%;cursor:none;font-size:20px;
+  transition:all .3s;display:flex;align-items:center;justify-content:center;
+}
+.slider-btn:hover{background:var(--red);border-color:var(--red);}
+
+/* ——— STATS ——— */
+#stats{
+  background:linear-gradient(135deg,#0e0e0e,var(--gray));
+  padding:80px 40px;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:900px;margin:0 auto;}
+.stat{
+  text-align:center;padding:40px 24px;border-right:1px solid var(--gray2);
+}
+.stat:last-child{border-right:none;}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,72px);
+  background:linear-gradient(135deg,var(--white),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.stat-label{font-size:13px;color:var(--text-dim);letter-spacing:.2em;text-transform:uppercase;margin-top:8px;}
+
+/* ——— FAQ ——— */
+#faq{background:var(--black);}
+.faq-list{max-width:800px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--gray2);}
+.faq-q{
+  padding:24px 0;display:flex;justify-content:space-between;align-items:center;
+  cursor:none;font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:600;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--gold);}
+.faq-toggle{
+  width:32px;height:32px;border:1.5px solid var(--gray3);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  transition:all .3s;flex-shrink:0;
+}
+.faq-item.open .faq-toggle{background:var(--red);border-color:var(--red);transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s;
+  color:var(--text-dim);line-height:1.8;font-size:15px;
+}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:24px;}
+
+/* ——— NEWSLETTER ——— */
+#newsletter{
+  background:var(--gray);
+  padding:80px 40px;text-align:center;
+  border-top:1px solid var(--gray2);
+}
+.newsletter-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,72px);
+  margin-bottom:16px;
+}
+.newsletter-sub{color:var(--text-dim);font-size:16px;margin-bottom:40px;}
+.newsletter-form{display:flex;gap:0;max-width:480px;margin:0 auto;}
+.newsletter-input{
+  flex:1;padding:16px 24px;background:var(--gray2);
+  border:1.5px solid var(--gray3);border-radius:3px 0 0 3px;
+  color:var(--white);font-family:'Cairo',sans-serif;font-size:14px;
+  outline:none;transition:border-color .3s;
+}
+.newsletter-input:focus{border-color:var(--red);}
+.newsletter-input::placeholder{color:var(--text-dim);}
+.newsletter-btn{
+  padding:16px 32px;background:var(--red);border:none;
+  color:var(--white);font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;cursor:none;border-radius:0 3px 3px 0;
+  transition:background .3s;
+}
+.newsletter-btn:hover{background:var(--red2);}
+
+/* ——— FOOTER ——— */
+footer{
+  background:#050505;padding:80px 40px 40px;
+  border-top:1px solid var(--gray2);
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+  max-width:1200px;margin:0 auto 60px;
+}
+.footer-brand .nav-logo{display:block;margin-bottom:20px;font-size:36px;}
+.footer-desc{color:var(--text-dim);font-size:14px;line-height:1.8;margin-bottom:24px;max-width:280px;}
+.social-links{display:flex;gap:12px;}
+.social-link{
+  width:40px;height:40px;background:var(--gray);border:1px solid var(--gray2);
+  border-radius:3px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all .3s;cursor:none;text-decoration:none;color:var(--white);
+}
+.social-link:hover{background:var(--red);border-color:var(--red);}
+.footer-col h4{
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:24px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-links a{
+  color:rgba(255,255,255,.6);font-size:14px;text-decoration:none;
+  transition:color .3s;display:flex;align-items:center;gap:8px;
+}
+.footer-links a::before{content:'→';font-size:12px;color:var(--red);opacity:0;transform:translateX(-8px);transition:all .3s;}
+.footer-links a:hover{color:var(--white);padding-right:8px;}
+.footer-links a:hover::before{opacity:1;transform:translateX(0);}
+.footer-bottom{
+  border-top:1px solid var(--gray2);padding-top:32px;
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:13px;color:var(--text-dim);}
+.footer-payment{display:flex;gap:10px;align-items:center;}
+.pay-badge{
+  padding:4px 12px;background:var(--gray);border:1px solid var(--gray2);
+  border-radius:3px;font-size:11px;letter-spacing:.1em;color:var(--text-dim);
+  font-family:'Rajdhani',sans-serif;font-weight:600;
+}
+
+/* ——— PRODUCT MODAL ——— */
+#modal-overlay{
+  position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.85);
+  opacity:0;visibility:hidden;transition:all .4s;backdrop-filter:blur(10px);
+}
+#modal-overlay.open{opacity:1;visibility:visible;}
+.modal{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-54%);
+  width:min(900px,90vw);max-height:90vh;overflow-y:auto;
+  background:var(--gray);border:1px solid var(--gray3);border-radius:6px;
+  transition:transform .4s;
+}
+#modal-overlay.open .modal{transform:translate(-50%,-50%);}
+.modal-close{
+  position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;
+  padding:16px 24px 0;background:var(--gray);
+}
+.modal-close-btn{
+  width:36px;height:36px;background:none;border:1.5px solid var(--gray3);
+  color:var(--white);border-radius:50%;font-size:18px;cursor:none;
+  transition:all .3s;display:flex;align-items:center;justify-content:center;
+}
+.modal-close-btn:hover{background:var(--red);border-color:var(--red);}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.modal-img{
+  background:var(--gray2);aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;font-size:120px;
+}
+.modal-info{padding:40px;}
+.modal-cat{font-size:11px;letter-spacing:.3em;color:var(--text-dim);text-transform:uppercase;margin-bottom:12px;}
+.modal-name{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.05em;margin-bottom:16px;line-height:1.1;}
+.modal-price{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);margin-bottom:24px;}
+.modal-desc{color:var(--text-dim);font-size:14px;line-height:1.8;margin-bottom:28px;}
+.modal-sizes{margin-bottom:28px;}
+.size-label{font-size:13px;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px;}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;}
+.size-btn{
+  width:44px;height:44px;background:none;border:1.5px solid var(--gray3);
+  color:var(--white);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;
+  border-radius:3px;cursor:none;transition:all .3s;
+}
+.size-btn:hover,.size-btn.active{background:var(--red);border-color:var(--red);}
+.modal-colors{margin-bottom:32px;}
+.modal-color-dots{display:flex;gap:10px;}
+.modal-color-dot{
+  width:28px;height:28px;border-radius:50%;cursor:none;
+  border:2px solid transparent;transition:border-color .2s;
+}
+.modal-color-dot:hover,.modal-color-dot.active{border-color:var(--white);}
+.btn-add-cart{
+  width:100%;padding:18px;background:var(--red);border:none;color:var(--white);
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;cursor:none;border-radius:3px;transition:all .3s;
+}
+.btn-add-cart:hover{background:var(--red2);transform:translateY(-2px);}
+
+/* ——— CART PANEL ——— */
+#cart-panel{
+  position:fixed;right:-420px;top:0;bottom:0;width:420px;
+  background:var(--gray);border-left:1px solid var(--gray2);
+  z-index:1500;transition:right .4s cubic-bezier(.25,.46,.45,.94);
+  display:flex;flex-direction:column;
+}
+#cart-panel.open{right:0;}
+.cart-header{
+  padding:28px 28px 20px;border-bottom:1px solid var(--gray2);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cart-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.1em;}
+.cart-body{flex:1;overflow-y:auto;padding:24px;}
+.cart-item{
+  display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--gray2);
+}
+.cart-item-img{
+  width:80px;height:80px;background:var(--gray2);border-radius:3px;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px;
+}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px;}
+.cart-item-sub{font-size:12px;color:var(--text-dim);margin-bottom:8px;letter-spacing:.1em;}
+.cart-item-price{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);}
+.cart-item-remove{
+  background:none;border:none;color:var(--text-dim);font-size:18px;cursor:none;
+  transition:color .3s;align-self:flex-start;
+}
+.cart-item-remove:hover{color:var(--red);}
+.cart-footer{padding:24px 28px;border-top:1px solid var(--gray2);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.cart-total span:first-child{font-size:14px;color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;}
+.cart-total span:last-child{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold);}
+.btn-checkout{
+  width:100%;padding:18px;background:var(--red);border:none;color:var(--white);
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;cursor:none;border-radius:3px;margin-bottom:12px;
+  transition:background .3s;
+}
+.btn-checkout:hover{background:var(--red2);}
+.btn-continue{
+  width:100%;padding:14px;background:none;border:1.5px solid var(--gray3);color:var(--text-dim);
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;cursor:none;border-radius:3px;transition:all .3s;
+}
+.btn-continue:hover{border-color:var(--white);color:var(--white);}
+
+/* ——— CART BACKDROP ——— */
+#cart-backdrop{
+  position:fixed;inset:0;z-index:1400;background:rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;transition:all .4s;
+}
+#cart-backdrop.open{opacity:1;visibility:visible;}
+
+/* ——— TOAST ——— */
+.toast{
+  position:fixed;bottom:32px;right:32px;z-index:3000;
+  background:var(--gray);border:1px solid var(--red);
+  padding:16px 24px;border-radius:4px;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;letter-spacing:.05em;
+  transform:translateX(120%);transition:transform .4s cubic-bezier(.25,.46,.45,.94);
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+}
+.toast.show{transform:translateX(0);}
+.toast-icon{font-size:20px;}
+
+/* ——— PAGE TRANSITIONS ——— */
+.page-overlay{
+  position:fixed;inset:0;z-index:7000;background:var(--black);
+  transform:translateY(-100%);pointer-events:none;
+}
+
+/* ——— UTILS ——— */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes fadeSlideDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes fadeSlideUp{from{transform:translateY(40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s,transform .7s;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s,transform .7s;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* ——— CUSTOM PAGE: CONTACT ——— */
+#contact-page{display:none;}
+#contact-page.active{display:block;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1000px;margin:0 auto;}
+.contact-info h3{font-family:'Bebas Neue',sans-serif;font-size:36px;margin-bottom:20px;}
+.contact-info p{color:var(--text-dim);line-height:1.8;margin-bottom:24px;}
+.contact-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;}
+.contact-detail-icon{width:40px;height:40px;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-detail-text{font-size:14px;line-height:1.6;}
+.contact-detail-text strong{display:block;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;margin-bottom:2px;}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-label{font-size:12px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;}
+.form-input,.form-textarea{
+  padding:14px 18px;background:var(--gray2);border:1.5px solid var(--gray3);
+  border-radius:3px;color:var(--white);font-family:'Cairo',sans-serif;font-size:14px;
+  outline:none;transition:border-color .3s;
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--red);}
+.form-textarea{height:140px;resize:none;line-height:1.7;}
+
+/* ——— ABOUT PAGE ——— */
+.about-hero{
+  padding:140px 40px 100px;text-align:center;
+  background:linear-gradient(to bottom,var(--gray),var(--black));
+}
+.about-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,14vw,160px);line-height:.85;margin-bottom:32px;}
+.about-story{max-width:700px;margin:0 auto;text-align:center;padding:0 40px 80px;}
+.about-story p{color:var(--text-dim);font-size:17px;line-height:1.9;margin-bottom:24px;}
+.about-values{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;
+  max-width:1100px;margin:0 auto;padding:0 40px 100px;
+}
+.value-card{
+  padding:48px 36px;background:var(--gray);border:1px solid var(--gray2);
+  text-align:center;transition:background .3s;
+}
+.value-card:hover{background:var(--gray2);}
+.value-icon{font-size:44px;margin-bottom:20px;}
+.value-title{font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:12px;letter-spacing:.05em;}
+.value-desc{color:var(--text-dim);font-size:14px;line-height:1.7;}
+
+/* ——— SCROLLBAR ——— */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:4px;}
+
+/* ——— RESPONSIVE ——— */
+@media(max-width:900px){
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(2){border-right:none;}
+  .stat{border-bottom:1px solid var(--gray2);}
+  .modal-body{grid-template-columns:1fr;}
+  .about-values{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .categories-grid{grid-template-columns:1fr 1fr;}
+  .cat-card:first-child{grid-row:span 1;}
+}
+@media(max-width:700px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  section{padding:80px 20px;}
+  .gallery-masonry{column-count:2;}
+  .footer-top{grid-template-columns:1fr;}
+  .categories-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<!-- Noise -->
+<div id="noise"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✔</span>
+  <span id="toast-msg">تمت الإضافة إلى السلة</span>
+</div>
+
+<!-- Page overlay for transitions -->
+<div class="page-overlay" id="page-overlay"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">TEEZY</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">STORE DZ — جزائر الأناقة</div>
+</div>
+
+<!-- ====== NAVIGATION ====== -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home" onclick="showPage('home')">TEEZY</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+    <li><a href="#" onclick="scrollToSection('categories')">التشكيلات</a></li>
+    <li><a href="#" onclick="scrollToSection('products')">المنتجات</a></li>
+    <li><a href="#" onclick="showPage('custom-page')">طلب مخصص</a></li>
+    <li><a href="#" onclick="showPage('about-page')">من نحن</a></li>
+    <li><a href="#" onclick="showPage('contact-page')">تواصل</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cart" onclick="toggleCart()">
+      🛒 السلة
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ====== CART PANEL ====== -->
+<div id="cart-backdrop" onclick="toggleCart()"></div>
+<div id="cart-panel">
+  <div class="cart-header">
+    <span class="cart-title">سلة التسوق</span>
+    <button class="modal-close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <p style="color:var(--text-dim);text-align:center;padding:40px 0;font-size:14px;">سلتك فارغة — ابدأ التسوق!</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>المجموع</span>
+      <span id="cart-total">0 DA</span>
+    </div>
+    <button class="btn-checkout" onclick="showToast('سيتم فتح صفحة الدفع قريباً')">إتمام الطلب</button>
+    <button class="btn-continue" onclick="toggleCart()">متابعة التسوق</button>
+  </div>
+</div>
+
+<!-- ====== PRODUCT MODAL ====== -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-close"><button class="modal-close-btn" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-img" id="modal-img">👕</div>
+      <div class="modal-info">
+        <div class="modal-cat" id="modal-cat">تيشيرت</div>
+        <div class="modal-name" id="modal-name">اسم المنتج</div>
+        <div class="modal-price" id="modal-price">1900 DA</div>
+        <div class="modal-desc" id="modal-desc">وصف المنتج</div>
+        <div class="modal-sizes">
+          <div class="size-label">المقاس</div>
+          <div class="sizes">
+            <button class="size-btn" onclick="selectSize(this)">XS</button>
+            <button class="size-btn active" onclick="selectSize(this)">S</button>
+            <button class="size-btn" onclick="selectSize(this)">M</button>
+            <button class="size-btn" onclick="selectSize(this)">L</button>
+            <button class="size-btn" onclick="selectSize(this)">XL</button>
+            <button class="size-btn" onclick="selectSize(this)">XXL</button>
+          </div>
+        </div>
+        <div class="modal-colors">
+          <div class="size-label">اللون</div>
+          <div class="modal-color-dots">
+            <div class="modal-color-dot active" style="background:#1a1a1a;" onclick="selectColor(this)"></div>
+            <div class="modal-color-dot" style="background:#f5f0e8;" onclick="selectColor(this)"></div>
+            <div class="modal-color-dot" style="background:#e63329;" onclick="selectColor(this)"></div>
+            <div class="modal-color-dot" style="background:#1a3a5c;" onclick="selectColor(this)"></div>
+            <div class="modal-color-dot" style="background:#2d5a1a;" onclick="selectColor(this)"></div>
+          </div>
+        </div>
+        <button class="btn-add-cart" onclick="addToCart()">إضافة إلى السلة ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN PAGES CONTAINER ====== -->
+<div id="main-content">
+
+<!-- ====== PAGE: HOME ====== -->
+<div id="home-page" class="page-section">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇩🇿 تصاميم جزائرية أصيلة</div>
+    <h1 class="hero-title">
+      <span class="line1">TEEZY</span>
+      <span class="line2">STORE DZ</span>
+    </h1>
+    <p class="hero-sub">ملابس مطبوعة مخصصة تعبّر عنك — جودة فائقة، تصاميم حصرية، توصيل لكامل الجزائر</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#" onclick="scrollToSection('products')">تسوق الآن</a>
+      <a class="btn-outline" href="#" onclick="showPage('custom-page')">اطلب تصميمك</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>مرر للأسفل</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>تيشيرتات مطبوعة</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>هوديات مخصصة</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>توصيل لكل الجزائر</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>طباعة عالية الجودة</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>TEEZY STORE DZ</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>تصاميم حصرية</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>قطن 100٪ أصلي</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ضمان الجودة</span>
+    <!-- repeat for infinite loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>تيشيرتات مطبوعة</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>هوديات مخصصة</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>توصيل لكل الجزائر</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>طباعة عالية الجودة</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>TEEZY STORE DZ</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>تصاميم حصرية</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>قطن 100٪ أصلي</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ضمان الجودة</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header reveal">
+    <span class="section-label">تشكيلاتنا</span>
+    <h2 class="section-title">اكتشف كل<br>الأقسام</h2>
+  </div>
+  <div class="categories-grid reveal">
+    <div class="cat-card" onclick="filterProducts('تيشيرت')">
+      <div class="cat-bg" style="background:var(--gray);">👕</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-label">الأكثر مبيعاً</div>
+        <div class="cat-name">تيشيرتات</div>
+        <div class="cat-count">+40 تصميم</div>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('هودي')">
+      <div class="cat-bg" style="background:var(--gray2);">🧥</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-label">شتاء 2025</div>
+        <div class="cat-name">هوديات</div>
+        <div class="cat-count">+18 تصميم</div>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('بولو')">
+      <div class="cat-bg" style="background:var(--gray3);">👔</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-label">كلاسيك</div>
+        <div class="cat-name">بولو</div>
+        <div class="cat-count">+12 تصميم</div>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('كاب')">
+      <div class="cat-bg" style="background:var(--gray);">🧢</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-label">إكسسوار</div>
+        <div class="cat-name">إكسسوارات</div>
+        <div class="cat-count">+22 قطعة</div>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('تيشيرت')">
+      <div class="cat-bg" style="background:var(--gray2);">🩳</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <div class="cat-label">صيف 2025</div>
+        <div class="cat-name">شورتات</div>
+        <div class="cat-count">+10 تصميم</div>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="background:var(--gray);">
+  <div class="section-header reveal">
+    <span class="section-label">أحدث المنتجات</span>
+    <h2 class="section-title">تشكيلة<br>مميزة</h2>
+    <p class="section-sub">كل قطعة تحكي قصة — مطبوعة بشغف لك ولكل من يشبهك</p>
+  </div>
+  <div class="filters reveal">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">الكل</button>
+    <button class="filter-btn" onclick="filterProducts('تيشيرت',this)">تيشيرتات</button>
+    <button class="filter-btn" onclick="filterProducts('هودي',this)">هوديات</button>
+    <button class="filter-btn" onclick="filterProducts('بولو',this)">بولو</button>
+    <button class="filter-btn" onclick="filterProducts('كاب',this)">كاب</button>
+    <button class="filter-btn" onclick="filterProducts('حصري',this)">حصري</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header reveal">
+    <span class="section-label">كيف يعمل</span>
+    <h2 class="section-title">من الفكرة<br>إلى يدك</h2>
+  </div>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎨</div>
+      <div class="step-title">اختر أو صمم</div>
+      <div class="step-desc">اختر من تشكيلتنا الجاهزة أو أرسل تصميمك الخاص — نحن نحوّله إلى قطعة فريدة</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📐</div>
+      <div class="step-title">حدد التفاصيل</div>
+      <div class="step-desc">اختر القياس، اللون، نوع القماش، ومكان الطباعة — كل شيء وفق رغبتك تماماً</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🖨️</div>
+      <div class="step-title">نطبع بشغف</div>
+      <div class="step-desc">فريقنا يستخدم أحدث تقنيات الطباعة DTF وSilkscreen لضمان جودة استثنائية</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">📦</div>
+      <div class="step-title">يصلك في أسرع وقت</div>
+      <div class="step-desc">نوصل لكل ولايات الجزائر خلال 24-72 ساعة — الدفع عند الاستلام متاح</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid reveal">
+    <div class="stat">
+      <div class="stat-num" data-target="5000">0</div>
+      <div class="stat-label">عميل سعيد</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="200">0</div>
+      <div class="stat-label">تصميم حصري</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="48">0</div>
+      <div class="stat-label">ولاية نغطيها</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="3">0</div>
+      <div class="stat-label">سنوات خبرة</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <span class="section-label">معرض الصور</span>
+    <h2 class="section-title">إبداع<br>بلا حدود</h2>
+  </div>
+  <div class="gallery-masonry reveal">
+    <div class="gallery-item" style="height:300px;background:var(--gray);">
+      <div class="gallery-img" style="height:100%;">👕</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:200px;background:var(--gray2);">
+      <div class="gallery-img" style="height:100%;">🧥</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:250px;background:var(--gray3);">
+      <div class="gallery-img" style="height:100%;">🎨</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:220px;background:var(--gray);">
+      <div class="gallery-img" style="height:100%;">👔</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:280px;background:var(--gray2);">
+      <div class="gallery-img" style="height:100%;">🩳</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:190px;background:var(--gray3);">
+      <div class="gallery-img" style="height:100%;">🧢</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:260px;background:var(--gray);">
+      <div class="gallery-img" style="height:100%;">✨</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:210px;background:var(--gray2);">
+      <div class="gallery-img" style="height:100%;">🖼️</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+    <div class="gallery-item" style="height:240px;background:var(--gray3);">
+      <div class="gallery-img" style="height:100%;">🎭</div>
+      <div class="gallery-overlay"><span class="gallery-icon">⊕</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM CTA -->
+<section id="custom">
+  <div class="custom-content reveal">
+    <h2 class="custom-title">صمم<br>قطعتك<br>أنت</h2>
+    <p class="custom-desc">هل لديك فكرة أو تصميم خاص؟ أرسله لنا ونحوّله إلى واقع. تيشيرتات بمناسبة، هدايا فريدة، أو مجرد التعبير عن شخصيتك.</p>
+    <div class="custom-features">
+      <div class="custom-feat"><div class="custom-feat-icon">✏️</div><span>تصميم مجاني</span></div>
+      <div class="custom-feat"><div class="custom-feat-icon">🚀</div><span>تنفيذ سريع</span></div>
+      <div class="custom-feat"><div class="custom-feat-icon">💎</div><span>جودة مضمونة</span></div>
+      <div class="custom-feat"><div class="custom-feat-icon">📦</div><span>شحن مجاني</span></div>
+    </div>
+    <a class="btn-white" href="#" onclick="showPage('custom-page')">ابدأ تصميمك الآن</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <span class="section-label">آراء العملاء</span>
+    <h2 class="section-title">ماذا يقول<br>عملاؤنا</h2>
+  </div>
+  <div class="reviews-slider" id="reviews-slider">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"وصلت الطلبية في يومين فقط، وجودة الطباعة خرافية. الألوان ما اتغيروش بعد عدة غسلات."</div>
+      <div class="review-author">
+        <div class="review-avatar">أم</div>
+        <div><div class="review-name">أحمد ميزيان</div><div class="review-city">الجزائر العاصمة</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"طلبت هودي مخصص لفريقي، الشغل كان نيت جداً والسعر معقول. راح نرجع للأكيد!"</div>
+      <div class="review-author">
+        <div class="review-avatar">ري</div>
+        <div><div class="review-name">رياض بوزيان</div><div class="review-city">وهران</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"هدية ما توقعتش، التيشيرت طلع حلو من وصفه. الباقة كانت جميلة بصح."</div>
+      <div class="review-author">
+        <div class="review-avatar">سا</div>
+        <div><div class="review-name">سارة عمراني</div><div class="review-city">قسنطينة</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"تعاملت مع تيزي ستور 3 مرات. كل مرة أحسن من اللي قبلها. الخدمة مرتاحة جداً."</div>
+      <div class="review-author">
+        <div class="review-avatar">مب</div>
+        <div><div class="review-name">محمد بلحبيب</div><div class="review-city">عنابة</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"طلبت 20 قطعة لمناسبة، جاءت كلها متطابقة ومتقنة. الدفع عند الاستلام ريّحني."</div>
+      <div class="review-author">
+        <div class="review-avatar">نح</div>
+        <div><div class="review-name">نور الحوت</div><div class="review-city">تيزي وزو</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button class="slider-btn" onclick="slideReviews(-1)">→</button>
+    <button class="slider-btn" onclick="slideReviews(1)">←</button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header reveal">
+    <span class="section-label">أسئلة شائعة</span>
+    <h2 class="section-title">عندك<br>سؤال؟</h2>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>كيف أطلب تصميم مخصص؟</span><div class="faq-toggle">+</div></div>
+      <div class="faq-a">يمكنك إرسال تصميمك عبر صفحتنا على فيسبوك TEEZY STORE DZ أو عبر الواتساب. فريقنا يتواصل معك في أقل من ساعة لتأكيد التفاصيل واقتراح التعديلات إذا لزم.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>ما هي طرق الدفع المتاحة؟</span><div class="faq-toggle">+</div></div>
+      <div class="faq-a">نقبل الدفع عند الاستلام لكل الولايات عبر شركات التوصيل. كما نقبل التحويل البنكي والدفع الإلكتروني عبر CIB وEdahabia.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>كم مدة التوصيل؟</span><div class="faq-toggle">+</div></div>
+      <div class="faq-a">التوصيل يتراوح بين 24 و72 ساعة حسب الولاية. الجزائر العاصمة ووهران وقسنطينة عادة يوم واحد. الولايات الداخلية تأخذ من يومين لثلاثة أيام.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>هل يمكنني إرجاع المنتج؟</span><div class="faq-toggle">+</div></div>
+      <div class="faq-a">نعم! في حالة وجود عيب في الطباعة أو المنتج، نضمن الاستبدال أو الاسترجاع خلال 7 أيام من الاستلام. المنتجات المخصصة لا تُسترجع إلا في حالة الخطأ من طرفنا.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>ما هي جودة الأقمشة؟</span><div class="faq-toggle">+</div></div>
+      <div class="faq-a">نستخدم قطن 100٪ بيما وجيرسي بجودة 180-220 غرام للتيشيرتات، وبوليستر قطني للهوديات. كل المنتجات تخضع لمعايير صارمة قبل الطباعة.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>هل تقبلون طلبات بالجملة؟</span><div class="faq-toggle">+</div></div>
+      <div class="faq-a">بالتأكيد! نقدم أسعاراً خاصة للطلبات التي تتجاوز 10 قطع. تواصل معنا مباشرة للحصول على عرض سعر مخصص لمشروعك أو فعاليتك.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div id="newsletter">
+  <h2 class="newsletter-title reveal">انضم للعائلة</h2>
+  <p class="newsletter-sub reveal">اشترك واحصل على تخفيض 10٪ على طلبك الأول + آخر التصاميم والعروض</p>
+  <div class="newsletter-form reveal">
+    <input class="newsletter-input" type="email" placeholder="بريدك الإلكتروني..."/>
+    <button class="newsletter-btn" onclick="showToast('تم الاشتراك بنجاح! 🎉')">اشترك</button>
+  </div>
+</div>
+
+</div><!-- END HOME PAGE -->
+
+<!-- ====== PAGE: CUSTOM ORDER ====== -->
+<div id="custom-page" class="page-section" style="display:none;">
+  <div style="min-height:100vh;padding:140px 40px 100px;max-width:900px;margin:0 auto;">
+    <div class="section-header">
+      <span class="section-label">طلب مخصص</span>
+      <h2 class="section-title">صمّم<br>قطعتك</h2>
+      <p class="section-sub">أرسل تفاصيل طلبك وسيتواصل معك فريقنا خلال أقل من ساعة</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px;" class="contact-grid">
+      <div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;margin-bottom:20px;color:var(--gold);">لماذا طلب مخصص؟</h3>
+        <div class="step" style="margin-bottom:3px;">
+          <div class="step-icon">🎯</div>
+          <div class="step-title">مناسبات خاصة</div>
+          <div class="step-desc">عيد ميلاد، تخرج، رحلة جماعية، أو أي مناسبة تستحق ذكرى مميزة</div>
+        </div>
+        <div class="step" style="margin-bottom:3px;">
+          <div class="step-icon">🏢</div>
+          <div class="step-title">شركات ومؤسسات</div>
+          <div class="step-desc">يونيفورم مع شعار شركتك، هدايا موظفين، أو قمصان ترويجية بالجملة</div>
+        </div>
+        <div class="step">
+          <div class="step-icon">🎭</div>
+          <div class="step-title">فنانون وصناع محتوى</div>
+          <div class="step-desc">ميرش خاص بك، تيشيرتات لمجتمعك، أو تشكيلة محدودة تعكس هويتك</div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitCustomOrder(event)">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل</label>
+          <input class="form-input" type="text" placeholder="اسمك..."/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف</label>
+          <input class="form-input" type="tel" placeholder="05XX XXX XXX"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">نوع المنتج</label>
+          <select class="form-input" style="cursor:none;">
+            <option>تيشيرت</option>
+            <option>هودي</option>
+            <option>بولو</option>
+            <option>كاب</option>
+            <option>شورت</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الكمية المطلوبة</label>
+          <input class="form-input" type="number" placeholder="1" min="1"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">تفاصيل التصميم</label>
+          <textarea class="form-textarea" placeholder="صف تصميمك أو أرسل رابط صورة أو فكرتك..."></textarea>
+        </div>
+        <button class="btn-primary" type="submit" style="width:100%;cursor:none;">إرسال الطلب ←</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: ABOUT ====== -->
+<div id="about-page" class="page-section" style="display:none;">
+  <div class="about-hero">
+    <h1 class="about-title">من<br>نحن</h1>
+    <p style="color:var(--text-dim);font-size:18px;max-width:500px;margin:0 auto;line-height:1.8;">TEEZY STORE DZ — نقطة التقاء الإبداع والموضة في الجزائر</p>
+  </div>
+  <div class="about-story">
+    <p>بدأت TEEZY STORE DZ كحلم صغير في غرفة بالجزائر العاصمة، وتحولت إلى أحد أبرز المتاجر المتخصصة في الملابس المطبوعة المخصصة في الجزائر.</p>
+    <p>نؤمن بأن كل شخص يستحق أن يلبس ما يعبر عنه حقاً. لذلك نقدم تجربة تسوق فريدة تجمع بين جودة الطباعة العالية وتصاميم تعكس الهوية الجزائرية بروح عصرية.</p>
+    <p>من التيشيرت الواحد إلى طلبات بالمئات، نتعامل مع كل طلب كأنه عملنا الأول — بنفس الشغف والدقة.</p>
+  </div>
+  <div class="about-values">
+    <div class="value-card">
+      <div class="value-icon">💎</div>
+      <div class="value-title">جودة لا تُساوَم</div>
+      <div class="value-desc">نستخدم أفضل المواد وأحدث تقنيات الطباعة لضمان نتيجة تدوم وتبهر</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <div class="value-title">خدمة صادقة</div>
+      <div class="value-desc">فريقنا متاح دائماً للإجابة على أسئلتك ومرافقتك من الفكرة حتى التسليم</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🇩🇿</div>
+      <div class="value-title">فخر جزائري</div>
+      <div class="value-desc">نصنع في الجزائر، للجزائريين، بأيدي جزائرية — ندعم المنتج المحلي بكل فخر</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: CONTACT ====== -->
+<div id="contact-page" class="page-section" style="display:none;">
+  <div style="padding:140px 40px 100px;max-width:1000px;margin:0 auto;">
+    <div class="section-header">
+      <span class="section-label">تواصل معنا</span>
+      <h2 class="section-title">نحن هنا<br>لمساعدتك</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>مرحباً بك في TEEZY</h3>
+        <p>سواء كان لديك سؤال، طلب خاص، أو مجرد كلمة — فريقنا جاهز للرد في أقل من ساعة في أوقات العمل.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📘</div>
+          <div class="contact-detail-text">
+            <strong>فيسبوك</strong>
+            TEEZY STORE DZ
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📱</div>
+          <div class="contact-detail-text">
+            <strong>واتساب</strong>
+            متاح من 9ص إلى 10م
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>الموقع</strong>
+            الجزائر العاصمة، الجزائر
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">⏰</div>
+          <div class="contact-detail-text">
+            <strong>ساعات العمل</strong>
+            السبت — الخميس، 9:00 — 22:00
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div class="form-group">
+          <label class="form-label">الاسم</label>
+          <input class="form-input" type="text" placeholder="اسمك الكريم..."/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني أو الهاتف</label>
+          <input class="form-input" type="text" placeholder="بريدك أو رقمك..."/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الموضوع</label>
+          <input class="form-input" type="text" placeholder="موضوع رسالتك..."/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">الرسالة</label>
+          <textarea class="form-textarea" placeholder="اكتب رسالتك هنا..."></textarea>
+        </div>
+        <button class="btn-primary" type="submit" style="width:100%;cursor:none;">إرسال الرسالة ←</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+</div><!-- END MAIN CONTENT -->
+
+<!-- ====== FOOTER ====== -->
+<footer id="main-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#" onclick="showPage('home')" style="display:inline-block;margin-bottom:20px;font-size:36px;">TEEZY</a>
+      <p class="footer-desc">متجر الملابس المطبوعة المخصصة الأول في الجزائر. نصنع لك قطعة تعبر عنك بجودة تدوم.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Facebook">📘</a>
+        <a class="social-link" href="#" title="Instagram">📸</a>
+        <a class="social-link" href="#" title="WhatsApp">💬</a>
+        <a class="social-link" href="#" title="TikTok">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+        <li><a href="#" onclick="scrollToSection('products')">المنتجات</a></li>
+        <li><a href="#" onclick="showPage('custom-page')">طلب مخصص</a></li>
+        <li><a href="#" onclick="showPage('about-page')">من نحن</a></li>
+        <li><a href="#" onclick="showPage('contact-page')">تواصل</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>التشكيلات</h4>
+      <ul class="footer-links">
+        <li><a href="#" onclick="filterProducts('تيشيرت')">تيشيرتات</a></li>
+        <li><a href="#" onclick="filterProducts('هودي')">هوديات</a></li>
+        <li><a href="#" onclick="filterProducts('بولو')">بولو</a></li>
+        <li><a href="#" onclick="filterProducts('كاب')">كاب</a></li>
+        <li><a href="#" onclick="filterProducts('حصري')">إصدارات حصرية</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>مساعدة</h4>
+      <ul class="footer-links">
+        <li><a href="#" onclick="scrollToSection('faq')">الأسئلة الشائعة</a></li>
+        <li><a href="#" onclick="showToast('قريباً...')">سياسة الاسترجاع</a></li>
+        <li><a href="#" onclick="showToast('قريباً...')">تتبع الطلب</a></li>
+        <li><a href="#" onclick="showToast('قريباً...')">دليل المقاسات</a></li>
+        <li><a href="#" onclick="showPage('contact-page')">الدعم</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 TEEZY STORE DZ — جميع الحقوق محفوظة</span>
+    <div class="footer-payment">
+      <span class="pay-badge">CIB</span>
+      <span class="pay-badge">Edahabia</span>
+      <span class="pay-badge">الدفع عند الاستلام</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ——— DATA ———
+const PRODUCTS = [
+  {id:1,name:'ALGERIAN SOUL',cat:'تيشيرت',price:1800,old:null,badge:'hot',emoji:'👕',colors:['#1a1a1a','#f5f0e8','#1a3a5c'],desc:'تيشيرت بتصميم حصري يحمل روح الجزائر، طباعة DTF عالية الجودة، قطن 100٪ ناعم وخفيف.'},
+  {id:2,name:'STREET VIBES',cat:'هودي',price:3200,old:3800,badge:'sale',emoji:'🧥',colors:['#1a1a1a','#2d2d2d','#e63329'],desc:'هودي دافئة بتصميم عصري لشوارع الجزائر، تناسب كل المناسبات.'},
+  {id:3,name:'DZ HERITAGE',cat:'تيشيرت',price:1900,old:null,badge:'new',emoji:'👕',colors:['#1a1a1a','#8b5e3c','#2d5a1a'],desc:'تيشيرت مستوحى من التراث الجزائري بلمسة حديثة، مناسب للجميع.'},
+  {id:4,name:'URBAN POLO',cat:'بولو',price:2400,old:null,badge:null,emoji:'👔',colors:['#1a1a1a','#f5f0e8','#1a3a5c'],desc:'بولو راقٍ بشعار TEEZY مطرز، مثالي للسياق الرسمي والعصري.'},
+  {id:5,name:'SQUAD HOODIE',cat:'هودي',price:3500,old:4000,badge:'sale',emoji:'🧥',colors:['#1a1a1a','#2d5a1a'],desc:'هودي جماعية للأصدقاء والعائلة — اطلب لمجموعتك بسعر خاص.'},
+  {id:6,name:'MINIMAL WAVE',cat:'تيشيرت',price:1700,old:null,badge:null,emoji:'👕',colors:['#f5f0e8','#1a1a1a'],desc:'تيشيرت بتصميم مينيمال أنيق — أقل ألوان، أقوى أثر.'},
+  {id:7,name:'FREEDOM CAP',cat:'كاب',price:1200,old:null,badge:'new',emoji:'🧢',colors:['#1a1a1a','#1a3a5c','#2d5a1a'],desc:'كاب بتطريز حصري، قابل للتعديل، مريح لكل الأوقات.'},
+  {id:8,name:'SIGNATURE TEE',cat:'حصري',price:2200,old:null,badge:'hot',emoji:'👕',colors:['#1a1a1a'],desc:'إصدار محدود من مجموعة تيزي الحصرية — لا يُكرر.'},
+];
+
+// ——— STATE ———
+let cart = [];
+let currentProduct = null;
+let reviewOffset = 0;
+
+// ——— CURSOR ———
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+setInterval(()=>{tx+=(mx-tx)*.18;ty+=(my-ty)*.18;trail.style.left=tx+'px';trail.style.top=ty+'px';},16);
+document.querySelectorAll('a,button,.cat-card,.product-card,.gallery-item,.faq-q,.size-btn,.color-dot,.modal-color-dot,.filter-btn,.social-link,.review-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-grow'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-grow'));
+});
+
+// ——— LOADER ———
+setTimeout(()=>{
+  document.getElementById('loader').classList.add('hide');
+  initReveal();
+},2600);
+
+// ——— NAV SCROLL ———
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>50);
+});
+
+// ——— RENDER PRODUCTS ———
+function renderProducts(filter='all'){
+  const grid = document.getElementById('products-grid');
+  const list = filter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===filter||p.badge===filter.replace('#',''));
+  grid.innerHTML = list.map(p=>`
+    <div class="product-card reveal" onclick="openModal(${p.id})">
+      <div class="product-img">
+        <div class="product-img-inner" style="font-size:80px;">${p.emoji}</div>
+        ${p.badge?`<span class="product-badge badge-${p.badge}">${p.badge==='new'?'جديد':p.badge==='hot'?'رائج':'خصم'}</span>`:''}
+        <div class="product-quick">عرض سريع ↗</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.cat}</div>
+        <div class="product-name"><a href="#">${p.name}</a></div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.old?`<span class="old">${p.old} DA</span>`:''}${p.price} DA
+          </div>
+          <div class="product-colors">
+            ${p.colors.map(c=>`<div class="color-dot" style="background:${c};"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  initReveal();
+}
+renderProducts();
+
+// ——— FILTER ———
+function filterProducts(cat,btn){
+  if(btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  renderProducts(cat);
+  if(cat!=='all'){showPage('home');setTimeout(()=>scrollToSection('products'),100);}
+}
+
+// ——— MODAL ———
+function openModal(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  currentProduct=p;
+  document.getElementById('modal-img').innerHTML=`<span style="font-size:120px;">${p.emoji}</span>`;
+  document.getElementById('modal-cat').textContent=p.cat;
+  document.getElementById('modal-name').textContent=p.name;
+  document.getElementById('modal-price').textContent=`${p.price} DA`;
+  document.getElementById('modal-desc').textContent=p.desc;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeModalDirect();}
+function closeModalDirect(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function selectSize(btn){document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function selectColor(dot){document.querySelectorAll('.modal-color-dot').forEach(d=>d.classList.remove('active'));dot.classList.add('active');}
+
+// ——— CART ———
+function addToCart(){
+  if(!currentProduct)return;
+  const size=document.querySelector('.size-btn.active')?.textContent||'M';
+  const existing=cart.find(i=>i.id===currentProduct.id&&i.size===size);
+  if(existing){existing.qty+=1;}
+  else{cart.push({...currentProduct,size,qty:1});}
+  updateCart();
+  closeModalDirect();
+  showToast(`تمت إضافة ${currentProduct.name} للسلة ✔`);
+}
+function updateCart(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent=count;
+  const total=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  document.getElementById('cart-total').textContent=`${total.toLocaleString()} DA`;
+  const body=document.getElementById('cart-body');
+  if(cart.length===0){body.innerHTML='<p style="color:var(--text-dim);text-align:center;padding:40px 0;font-size:14px;">سلتك فارغة</p>';return;}
+  body.innerHTML=cart.map((item,i)=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-sub">المقاس: ${item.size} | الكمية: ${item.qty}</div>
+        <div class="cart-item-price">${(item.price*item.qty).toLocaleString()} DA</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i})">✕</button>
+    </div>
+  `).join('');
+}
+function removeFromCart(i){cart.splice(i,1);updateCart();}
+function toggleCart(){
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.getElementById('cart-backdrop').classList.toggle('open');
+  document.body.style.overflow=document.getElementById('cart-panel').classList.contains('open')?'hidden':'';
+}
+
+// ——— TOAST ———
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ——— PAGE ROUTING ———
+function showPage(pageId){
+  const pages=['home-page','custom-page','about-page','contact-page'];
+  pages.forEach(p=>{document.getElementById(p).style.display=p===pageId+'-page'||p===pageId?'block':'none';});
+  // fix: home-page
+  if(pageId==='home'){document.getElementById('home-page').style.display='block';}
+  const footer=document.getElementById('main-footer');
+  footer.style.display=pageId==='home'?'block':'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function scrollToSection(id){
+  showPage('home');
+  setTimeout(()=>{
+    const el=document.getElementById(id);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },100);
+}
+
+// ——— FAQ ———
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// ——— REVIEWS SLIDER ———
+function slideReviews(dir){
+  const slider=document.getElementById('reviews-slider');
+  const cardW=404;
+  reviewOffset=Math.max(0,Math.min(reviewOffset+dir*cardW,(PRODUCTS.length-1)*cardW));
+  slider.scrollTo({left:reviewOffset,behavior:'smooth'});
+}
+
+// ——— STATS COUNTER ———
+function animateStats(){
+  document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+    const target=+el.dataset.target;
+    let current=0;
+    const step=Math.ceil(target/60);
+    const timer=setInterval(()=>{
+      current=Math.min(current+step,target);
+      el.textContent=current.toLocaleString()+(target>=100?'+':'');
+      if(current>=target)clearInterval(timer);
+    },30);
+  });
+}
+
+// ——— REVEAL ON SCROLL ———
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'),i*80);
+        if(e.target.closest('#stats'))animateStats();
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+}
+
+// ——— FORM HANDLERS ———
+function submitCustomOrder(e){e.preventDefault();showToast('تم استقبال طلبك! سنتواصل معك قريباً 🎉');}
+function submitContact(e){e.preventDefault();showToast('تم إرسال رسالتك بنجاح! 📩');}
+
+// ——— KEYBOARD ESC ———
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModalDirect();if(document.getElementById('cart-panel').classList.contains('open'))toggleCart();}});
+</script>
+</body>
+</html>
